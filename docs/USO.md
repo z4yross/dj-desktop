@@ -33,6 +33,10 @@ Para guardar una mezcla continua, consulta [Grabación del máster](GRABACION_MA
 
 Para guardar un fragmento y pasarlo a un deck, abre **Compases** en la cabecera. La [guía de grabación y edición](COMPASES.md) explica la marca del primer tiempo, los cuatro carriles y la carga en pausa. **Volver a cabina** devuelve la cabina y mantiene la captura en curso.
 
+## Pistas de Deezer
+
+Si usas [OpenDeezer](OPENDEEZER.md) en este equipo, **Biblioteca → Acciones… → OpenDeezer…** abre una ventana para buscar en Deezer y cargar una pista en un deck en pausa. Es opcional y no cambia nada si no la abres.
+
 ## Archivos protegidos
 
 Cuando el sistema confirma la protección de una canción, verás **DRM** en BPM y **Archivo protegido (DRM)** al seleccionarla. La pista sigue en tu carpeta y en las listas. Sus datos musicales quedan sin calcular. No se puede cargar ni reanalizar. El reanálisis completo la omite, sin contarla en el total ni como error. Puedes añadir una copia local autorizada sin protección.

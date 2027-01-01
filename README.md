@@ -5,6 +5,7 @@ Native offline DJ application in Phase 0, with a local macOS build and a pending
 - [Copia y recuperación de la biblioteca](docs/BIBLIOTECA.md#copiar-la-biblioteca-o-recuperar-una-copia)
 - [Benchmark de 21 tareas y próximos pasos](docs/BENCHMARK.md)
 - [Guía de uso en español, Numark y audífonos USB](docs/USO.md)
+- [Pistas de Deezer con OpenDeezer, opcional](docs/OPENDEEZER.md)
 - [Sync a mitad o doble](docs/PLAN_SYNC_RELATIVO.md) · [Onda de la pista completa](docs/PLAN_MINIATURA.md) · [Reanálisis de una pista](docs/PLAN_REANALISIS_PISTA.md)
 - [Tempo fino y sugerencias de pista](docs/PLAN_TEMPO_SUGERENCIA.md)
 - [Mezcla adaptativa, Sync, Hot Cues, pulsos y Scratch](docs/PLAN_MEZCLA_ADAPTATIVA.md)

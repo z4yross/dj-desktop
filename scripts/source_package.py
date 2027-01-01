@@ -24,6 +24,7 @@ FILES = (
     "scripts/bootstrap.py", "scripts/source_package.py",
     "docs/USO.md", "docs/BUILD.md", "docs/PHASE_0.md", "docs/ROADMAP.md", "docs/PRODUCT.md",
     "docs/ARCHITECTURE.md", "docs/AGENT_WORKFLOW.md", "docs/adr/0001-native-baseline.md",
+    "docs/OPENDEEZER.md", "docs/adr/0002-fuente-opendeezer.md",
     "docs/PHASE_0_FORMATS.md", "docs/design/mixtrack.html", "docs/design/mixtrack.md",
     "docs/NUMARK_LIVE.md", "docs/design/numark-native.md",
     "docs/design/README.md", "docs/design/phase-0.html",
