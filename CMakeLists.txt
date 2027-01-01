@@ -71,6 +71,10 @@ set(DJ_CATALOG_CPP src/infrastructure/SettingsCopy.cpp src/infrastructure/CopyMa
     src/infrastructure/catalog/CatalogSmart.cpp src/infrastructure/catalog/CatalogHistory.cpp
     src/infrastructure/catalog/CatalogSchema.cpp src/infrastructure/catalog/CatalogSearch.cpp
     src/infrastructure/catalog/Sqlite.cpp)
+set(DJ_OPENDEEZER_CPP src/infrastructure/opendeezer/Json.cpp src/infrastructure/opendeezer/Protocol.cpp
+    src/infrastructure/opendeezer/TrackCache.cpp src/infrastructure/opendeezer/Client.cpp)
+list(APPEND DJ_IO_SOURCES ${DJ_OPENDEEZER_CPP} src/infrastructure/opendeezer/Json.h src/infrastructure/opendeezer/Protocol.h
+    src/infrastructure/opendeezer/TrackCache.h src/infrastructure/opendeezer/Client.h)
 list(APPEND DJ_IO_SOURCES src/infrastructure/SettingsCopy.h src/infrastructure/PrivateDirectory.h
     src/infrastructure/CopyMarks.h ${DJ_NATIVE_READER} ${DJ_CATALOG_CPP} src/app/CatalogWorker.h src/domain/Suggestion.h src/features/waveform/Spectrum.h src/infrastructure/PadStore.h src/infrastructure/TrackMemory.h src/infrastructure/FolderImport.h src/features/waveform/TrackPreparation.h src/domain/TrackAnalysis.h
     src/infrastructure/MediaInfo.h src/infrastructure/catalog/Catalog.h src/infrastructure/catalog/CatalogQuery.h
@@ -114,6 +118,7 @@ if(BUILD_TESTING)
         tests/audio/engine/KeyLockTests.cpp tests/audio/engine/KeyLockQualityTests.cpp tests/audio/engine/KeyLoopTests.cpp tests/audio/engine/LoopBoundaryTests.cpp
         tests/infrastructure/PadStoreTests.cpp tests/infrastructure/TrackMemoryTests.cpp tests/infrastructure/SettingsCopyTests.cpp tests/infrastructure/SuggestionTests.cpp tests/infrastructure/AdaptiveEqTests.cpp tests/infrastructure/WaveformTests.cpp tests/infrastructure/WaveBandTests.cpp tests/infrastructure/BarGridTests.cpp tests/infrastructure/PhraseGridTests.cpp tests/infrastructure/SpectralPulseTests.cpp tests/infrastructure/PatternMeterTests.cpp tests/infrastructure/BeatPathTests.cpp
         tests/infrastructure/WavReaderTests.cpp
+        tests/infrastructure/OpenDeezerProtocolTests.cpp tests/infrastructure/OpenDeezerClientTests.cpp
         tests/infrastructure/Mp3BoundaryTests.cpp tests/integration/DeckLoadingTests.cpp
         tests/audio/devices/CallbackTimingTests.cpp tests/audio/devices/CueBridgeTests.cpp)
     add_executable(dj_tests ${DJ_TEST_SOURCES})
@@ -143,7 +148,8 @@ if(DJ_BUILD_DESKTOP AND (NOT DJ_ENABLE_COVERAGE OR APPLE)
         src/features/library/BrowserTable.h src/features/library/BrowserDialog.h src/features/library/BrowserSources.h src/ui/DeckPads.h src/ui/EffectBar.h src/ui/ConsoleKnob.h
         src/ui/WaveDisplay.h src/ui/WaveOverview.h src/features/midi/MixtrackLights.h src/ui/WaveDrawing.h src/features/library/FolderAnalysis.h src/features/library/FolderScan.h src/features/library/TrackBrowser.h src/features/midi/MidiBindings.h
         src/features/midi/MixtrackInput.h src/ui/MidiPanel.h src/app/PlayingReplacement.h src/app/Session.h src/app/OutputPreferences.h src/app/Text.h src/audio/devices/CallbackTiming.h src/audio/devices/StereoOutput.h src/audio/devices/HeadphoneOutput.h
-        src/ui/Cabin.h src/ui/MasterTrace.h src/ui/ControlIcon.h src/ui/OutputPanel.h src/ui/CabinetStyle.h src/ui/DeckView.h src/ui/DeckTrackDetail.h src/ui/MixerView.h)
+        src/ui/Cabin.h src/ui/MasterTrace.h src/ui/ControlIcon.h src/ui/OutputPanel.h src/ui/CabinetStyle.h src/ui/DeckView.h src/ui/DeckTrackDetail.h src/ui/MixerView.h
+        src/app/OpenDeezerHttp.h src/app/OpenDeezerJobs.h src/app/OpenDeezerSettings.h src/app/OpenDeezerSource.h src/app/OpenDeezerText.h src/features/library/OpenDeezerPanel.h)
 endif()
 if(BUILD_TESTING AND NOT DJ_ENABLE_COVERAGE AND NOT DJ_ENABLE_SANITIZERS AND NOT DJ_ENABLE_TSAN)
     set(DJ_BENCHMARK tests/audio/engine/Benchmark.cpp)
@@ -160,7 +166,7 @@ set(DJ_OWN_SOURCES ${DJ_COPY_SOURCE} ${DJ_DOMAIN_SOURCES} ${DJ_ENGINE_SOURCES} $
     ${DJ_APP_CPP} ${DJ_HARNESS_SOURCES} ${DJ_DEVICE_TESTS} ${DJ_APP_HEADERS} ${DJ_TEST_HEADERS} ${DJ_BENCHMARK} ${DJ_SMART_BENCHMARK})
 set(DJ_CORE_CPP src/audio/devices/CueBridge.cpp src/domain/BeatGrid.cpp ${DJ_RECORDING_CPP} src/audio/engine/MasterRecorder.cpp
     src/domain/Arrangement.cpp src/domain/ArrangementEdits.cpp src/domain/Sequence.cpp src/audio/dsp/ClipSound.cpp src/audio/engine/Capture.cpp src/audio/engine/ArrangementRender.cpp
-    src/infrastructure/ClipFiles.cpp src/infrastructure/ClipStore.cpp src/infrastructure/ClipSchema.cpp ${DJ_CATALOG_CPP} src/audio/dsp/DeckProcessor.cpp src/audio/dsp/KeyLock.cpp src/features/waveform/Waveform.cpp src/features/waveform/WaveBands.cpp src/features/waveform/HarmonicGrid.cpp src/features/waveform/PhraseGrid.cpp src/features/waveform/SpectralPulse.cpp src/features/waveform/BeatPath.cpp src/features/waveform/PatternMeter.cpp src/features/waveform/BarGrid.cpp src/features/waveform/TempoConsensus.cpp src/features/waveform/SpectralTempo.cpp src/features/waveform/PercussionTempo.cpp src/features/waveform/PulseGrid.cpp src/domain/OutputConfiguration.cpp src/audio/engine/Engine.cpp src/audio/engine/Voice.cpp src/audio/engine/Roll.cpp
+    src/infrastructure/ClipFiles.cpp src/infrastructure/ClipStore.cpp src/infrastructure/ClipSchema.cpp ${DJ_CATALOG_CPP} ${DJ_OPENDEEZER_CPP} src/audio/dsp/DeckProcessor.cpp src/audio/dsp/KeyLock.cpp src/features/waveform/Waveform.cpp src/features/waveform/WaveBands.cpp src/features/waveform/HarmonicGrid.cpp src/features/waveform/PhraseGrid.cpp src/features/waveform/SpectralPulse.cpp src/features/waveform/BeatPath.cpp src/features/waveform/PatternMeter.cpp src/features/waveform/BarGrid.cpp src/features/waveform/TempoConsensus.cpp src/features/waveform/SpectralTempo.cpp src/features/waveform/PercussionTempo.cpp src/features/waveform/PulseGrid.cpp src/domain/OutputConfiguration.cpp src/audio/engine/Engine.cpp src/audio/engine/Voice.cpp src/audio/engine/Roll.cpp
     src/infrastructure/WavReader.cpp src/infrastructure/DeckLoader.cpp
     src/infrastructure/TrackReader.cpp src/infrastructure/Mp3Boundary.cpp ${DJ_NATIVE_READER})
 find_program(DJ_CLANG_FORMAT NAMES clang-format)

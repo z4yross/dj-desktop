@@ -1,5 +1,6 @@
 #include "features/library/TrackBrowser.h"
 
+#include "app/OpenDeezerSource.h"
 #include "app/Text.h"
 #include "features/library/FolderScan.h"
 
@@ -251,6 +252,8 @@ void TrackBrowser::show(const app::ViewState &view)
     const auto *container = juce::DragAndDropContainer::findParentDragContainerFor(this);
     if (drag.token.isEmpty() || !container || !container->isDragAndDropActive())
         updatePage(view);
+    if (deezer)
+        deezer->update();
     updateHistory(view);
     applySuggestion();
     updateFooter();

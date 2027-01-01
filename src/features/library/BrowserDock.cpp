@@ -195,6 +195,7 @@ void TrackBrowser::actionsMenu()
     juce::PopupMenu menu;
     menu.addItem(1, tr("Carpetas…"));
     menu.addItem(19, tr("Abrir pistas…"));
+    menu.addItem(25, tr("OpenDeezer…"));
     if (source.kind == Origin::temporary && multiple && !batchRoot())
         menu.addItem(20, tr("Guardar lote completo…"),
                      libraryModel.ready && !libraryModel.importing);
@@ -255,6 +256,8 @@ void TrackBrowser::actionsMenu()
                                             if (safe)
                                                 safe->openItems(std::move(files));
                                         });
+            if (choice == 25)
+                return safe->showOpenDeezer();
             if (choice == 20 && origin == safe->source && safe->multiple)
                 return safe->confirmBatch(safe->batch, tr("Guardar lote completo"));
             if (choice == 24 && origin == safe->source)

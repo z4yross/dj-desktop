@@ -9,6 +9,10 @@ namespace dj::library
 {
 class FolderScan;
 }
+namespace dj::app
+{
+class OpenDeezerSource;
+}
 
 namespace dj::ui
 {
@@ -201,6 +205,7 @@ class TrackBrowser final : public juce::Component, public juce::FileDragAndDropT
     void namePlaylist(bool rename);
     void confirmImport(bool all);
     void sessionMenu();
+    void showOpenDeezer();
     void reviewSession(bool restore);
 
     [[nodiscard]] auto selectedFile() const -> juce::File;
@@ -269,5 +274,8 @@ class TrackBrowser final : public juce::Component, public juce::FileDragAndDropT
     std::uint64_t displayedSuggestion{};
     library::Id movingItem{};
     int moveOrigin{};
+    // Created on first use. The window is declared last so it closes before its source.
+    std::unique_ptr<app::OpenDeezerSource> deezer;
+    std::unique_ptr<juce::DialogWindow> deezerWindow;
 };
 } // namespace dj::ui

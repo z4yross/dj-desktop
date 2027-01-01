@@ -1,5 +1,6 @@
 #include "features/library/TrackBrowser.h"
 
+#include "app/OpenDeezerSource.h"
 #include "app/Text.h"
 #include "features/library/FolderScan.h"
 
@@ -65,7 +66,9 @@ auto TrackBrowser::loadFeedback() const -> juce::String
     if (loadConfirmation && matchingLoad(*loadConfirmation, selectedFile(), now))
         return loadPrefix(loadConfirmation->deck) + tr("Pulsa Load otra vez para reemplazar");
     constexpr double kFeedbackMs = 3500.0;
-    return now - loadMessageAt < kFeedbackMs ? loadMessage : juce::String{};
+    if (now - loadMessageAt < kFeedbackMs)
+        return loadMessage;
+    return deezer ? deezer->feedback() : juce::String{};
 }
 
 auto TrackBrowser::loadTime() const -> double
